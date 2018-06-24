@@ -26,8 +26,14 @@ docker push rheagroup/cdp4-test-database-community-edition:1.2.0
 
 ## Run the image
 
-Run the image, not that the data is stored to a temporary file system. Once the database and webservices docker image are running, the test Annex C3 zip archive needs to be posted.
+Run the image, note that the data is stored to a temporary file system.
 
 ```
 docker run -p5432:5432 --tmpfs /var/lib/postgresql/data:rw -it -d --name cdp4-test-database-community-edition --net cdp4 cdp4-test-database-community-edition:1.2.0
+```
+
+Once the database and webservices docker image are running, the test Annex C3 zip archive needs to be posted.
+
+```
+curl --form file=@"Data.zip" http://localhost:5000/Data/Exchange
 ```
