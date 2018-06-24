@@ -4,7 +4,7 @@
 
 The *cdp4-test-database-community-edition* docker image is the image used to run the [ECSS-E-TM-10-25 Annex C integration tests](https://github.com/RHEAGROUP/ecss-10-25-annexc-integration-tests). 
 
-## Create and Push recipe
+## Create and Push
 
 1. Create the docker image
 
