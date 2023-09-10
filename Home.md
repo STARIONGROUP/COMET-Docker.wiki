@@ -1,36 +1,28 @@
 # cdp4-database-community-edition
 
-The **cdp4-database-community-edition** docker image is used to host production CDP4 data.
-
+The **cdp4-database-community-edition** docker image is used to host production CDP4-COMET data.
 
 ## Create and Push
 
 1. Create the docker image
 
 ```
-docker build -t cdp4-database-community-edition:1.3.0 .
+docker build -f Dockerfile -t rheagroup/cdp4-database-community-edition:latest -t rheagroup/cdp4-database-community-edition:2.1.0 .
 ```
 
-2. Tag the docker image
+2. Push the docker image to Docker Hub
 
 ```
-docker tag cdp4-database-community-edition:1.3.0 rheagroup/cdp4-database-community-edition:1.3.0
+docker push rheagroup/cdp4-database-community-edition:2.1.0
+docker push rheagroup/cdp4-database-community-edition:latest
 ```
-
-
-3. Push the docker image to Docker Hub
-
-```
-docker push rheagroup/cdp4-database-community-edition:1.3.0
-```
-
 
 ## Run the image
 
 Run the image
 
 ```
-docker run -p 5432:5432 -it -d --name cdp4-database-community-edition --net cdp4 cdp4-database-community-edition:1.3.0
+docker run -p 5432:5432 -it -d --name cdp4-database-community-edition --net cdp4 rheagroup/cdp4-database-community-edition:2.1.0
 ```
 
 # cdp4-test-database-community-edition
@@ -42,19 +34,14 @@ The **cdp4-test-database-community-edition** docker image is the image used to r
 1. Create the docker image
 
 ```
-docker build -t cdp4-test-database-community-edition:1.3.0 .
+docker build -f Dockerfile -t rheagroup/cdp4-test-database-community-edition:latest -t rheagroup/cdp4-test-database-community-edition:2.1.0
 ```
 
-2. Tag the docker image
+2. Push the docker image to Docker Hub
 
 ```
-docker tag cdp4-test-database-community-edition:1.3.0 rheagroup/cdp4-test-database-community-edition:1.3.0
-```
-
-3. Push the docker image to Docker Hub
-
-```
-docker push rheagroup/cdp4-test-database-community-edition:1.3.0
+docker push rheagroup/cdp4-test-database-community-edition:2.1.0
+docker push rheagroup/cdp4-test-database-community-edition:latest
 ```
 
 ## Run the image
@@ -62,7 +49,7 @@ docker push rheagroup/cdp4-test-database-community-edition:1.3.0
 Run the image, note that the data is stored to a temporary file system.
 
 ```
-docker run -p 5432:5432 --tmpfs /var/lib/postgresql/data:rw -it -d --name cdp4-test-database-community-edition --net cdp4 cdp4-test-database-community-edition:1.3.0
+docker run -p 5432:5432 --tmpfs /var/lib/postgresql/data:rw -it -d --name cdp4-test-database-community-edition --net cdp4 cdp4-test-database-community-edition:2.1.0
 ```
 
 Once the database and webservices docker image are running, the test Annex C3 zip archive needs to be posted.
